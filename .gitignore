@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+node_modules/
+.next/
+build/
+.gradle/
+*.log
+out/
+bin/
+*.iml
+.vscode/
+coverage/
