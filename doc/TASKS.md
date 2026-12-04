@@ -4,8 +4,8 @@
 
 ## M0 준비
 - [x] Postman으로 API XML 응답 확인
-- [ ] git init, GitHub 저장소, .gitignore, .env.example
-- [ ] 버전 확정 (ARCHITECTURE.md 표)
+- [x] git init, GitHub 저장소, .gitignore, .env.example
+- [x] 버전 확정 (ARCHITECTURE.md 표)
 - [ ] docker-compose로 로컬 PostgreSQL 실행
 
 ## M1 백엔드 수집

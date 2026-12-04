@@ -6,15 +6,20 @@
 ```
 - 사용자 요청 시 공공 API를 직접 호출하지 않는다 (속도·호출 제한·장애 격리).
 
-## 버전 (착수일에 공식 문서로 재확인 후 고정)
-| 영역 | 기술 | 기준 버전 |
-|---|---|---|
-| FE | Next.js (App Router), React, TypeScript, Tailwind | 16.x |
-| BE | Spring Boot, Java, Gradle | 4.1.x / Java 25 LTS |
-| BE | Spring Data JPA, Flyway, Validation | Boot 관리 버전 |
-| DB | PostgreSQL | 18 |
-| 테스트 | JUnit5, Testcontainers / Vitest, Playwright | Boot 관리 버전 |
-| 인프라 | Docker Compose, AWS EC2 + RDS, GitHub Actions | - |
+## 버전 (2026-12-04 확정, 공식 소스 조회)
+| 영역 | 기술 | 버전 | 확인 출처 |
+|---|---|---|---|
+| FE | Next.js (App Router) / React | 16.5.0 / 19.3.1 | npm registry |
+| FE | TypeScript, Tailwind CSS | create-next-app 생성 시 기본값 고정 (Tailwind 4.x) | npm registry |
+| FE 런타임 | Node.js | 24 LTS (EOL 2028-04) | nodejs.org, endoflife.date |
+| BE | Spring Boot | 4.2.0 | start.spring.io |
+| BE | Java | 25 LTS (Gradle toolchain으로 고정) | endoflife.date (Temurin) |
+| BE | Gradle | start.spring.io wrapper 기본값 (9.x) | start.spring.io |
+| BE | Spring Data JPA, Flyway, Validation | Boot 관리 버전 | Boot BOM |
+| DB | PostgreSQL | 18 (로컬 Docker = RDS 동일) | endoflife.date (amazon-rds-postgresql) |
+| 테스트 | JUnit5, Testcontainers | Boot 관리 버전 | Boot BOM |
+| 테스트 | Vitest / Playwright | 5.x / 1.65.x | npm registry |
+| 인프라 | Docker Compose, AWS EC2 + RDS, GitHub Actions | - | - |
 
 ## 이름 규칙
 | 용도 | 값 |
