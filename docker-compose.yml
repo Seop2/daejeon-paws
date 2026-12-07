@@ -1,0 +1,25 @@
+# 로컬 개발용 PostgreSQL (운영 RDS와 같은 메이저 버전 18)
+# 실행: docker compose up -d db
+# 비밀값은 같은 폴더의 .env에서 읽는다 (Compose 변수 치환: https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/)
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: daejeon_paws
+      POSTGRES_USER: ${DB_USERNAME:?DB_USERNAME을 .env에 설정하세요}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD를 .env에 설정하세요}
+    ports:
+      - "5433:5432" # 호스트 5432는 로컬 설치 postgres가 사용 중
+    volumes:
+      # PostgreSQL 18 이미지부터 볼륨 위치가 /var/lib/postgresql (PGDATA=/var/lib/postgresql/18/docker)
+      # https://hub.docker.com/_/postgres  (PGDATA 항목)
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      # $$ = Compose 치환이 아니라 컨테이너 안의 환경변수를 쓰라는 뜻
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
