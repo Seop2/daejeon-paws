@@ -6,10 +6,10 @@
 - [x] Postman으로 API XML 응답 확인
 - [x] git init, GitHub 저장소, .gitignore, .env.example
 - [x] 버전 확정 (ARCHITECTURE.md 표)
-- [ ] docker-compose로 로컬 PostgreSQL 실행
+- [x] docker-compose로 로컬 PostgreSQL 실행
 
 ## M1 백엔드 수집
-- [ ] Spring Boot 프로젝트 생성 (start.spring.io)
+- [x] Spring Boot 프로젝트 생성 (start.spring.io)
 - [ ] DaejeonApiClient: XML 1페이지 호출 → DTO 변환 (+단위 테스트)
 - [ ] animal 테이블 Flyway 마이그레이션
 - [ ] 전체 페이지 동기화 + animalSeq 기준 upsert
